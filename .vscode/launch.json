@@ -1,0 +1,17 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug All Pytest Tests",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "args": [
+        "-s",   // show print/log output
+        "-v"    // verbose mode
+      ],
+      "console": "integratedTerminal",
+      "justMyCode": false
+    }
+  ]
+}

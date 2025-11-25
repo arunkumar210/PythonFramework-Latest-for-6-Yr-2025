@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Run Selenium Tests</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    select, button { padding: 10px; font-size: 16px; }
+    button { background-color: #1976d2; color: white; border: none; border-radius: 6px; cursor: pointer; }
+    button:hover { background-color: #1565c0; }
+  </style>
+</head>
+<body>
+  <h2>Automation Test Runner</h2>
+
+  <form id="runForm">
+    <label>Select test file:</label>
+    <select id="testFile" name="test_file">
+      {% for file in test_files %}
+        <option value="{{ file }}">{{ file }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit">Run</button>
+  </form>
+
+  <p id="status"></p>
+
+  <script>
+    document.getElementById('runForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const file = document.getElementById('testFile').value;
+      document.getElementById('status').innerText = `Running ${file}...`;
+      const formData = new FormData();
+      formData.append("test_file", file);
+      await fetch('/run', { method: 'POST', body: formData });
+      document.getElementById('status').innerText = `Started ${file} (check console logs)`;
+    });
+  </script>
+</body>
+</html>
